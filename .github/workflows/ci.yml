@@ -20,6 +20,9 @@ jobs:
       - name: Install Node.js Dependencies
         run: npm ci
 
+      - name: Install Eslint
+        run: npm install eslint --save-dev
+
       - name: Run ESLint
         run: npm run lint
         
