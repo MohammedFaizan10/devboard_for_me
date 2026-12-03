@@ -2,13 +2,10 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: 
+      - master
 
 jobs:
-
-  # =========================
-  # FRONTEND CI
-  # =========================
 
   frontend:
     runs-on: ubuntu-latest
