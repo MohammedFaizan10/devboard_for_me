@@ -82,11 +82,11 @@ jobs:
 
       - name: go Formatter
         run: go fmt
-        working directory: ./backend
+        working-directory: ./backend
 
       - name: go vet
         run: go vet
-        working directory: ./backend
+        working-directory: ./backend
 
 
       - name: run tests
