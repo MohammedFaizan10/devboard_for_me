@@ -5,23 +5,32 @@ on:
     branches: [master]
 
 jobs:
+
+  # =========================
+  # FRONTEND CI
+  # =========================
+
   frontend:
     runs-on: ubuntu-latest
+
     steps:
-      
-      - name: checkout code
+
+      # 1. Checkout Code
+      - name: Checkout Code
         uses: actions/checkout@v7
 
-
+      # 2. Setup Node.js
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '24'
 
+      # 3. Install Dependencies
       - name: Install Dependencies
         run: npm install --legacy-peer-deps
         working-directory: ./frontend
 
+      # 4. Run ESLint and Prettier
       - name: Run ESLint and Prettier
         uses: wearerequired/lint-action@v3
         with:
@@ -33,23 +42,21 @@ jobs:
           prettier_dir: frontend
           prettier_extensions: js,jsx,ts,tsx,json,css,html
 
-          auto_fix: false 
-
-      build:
+          auto_fix: false
 
       - name: run tests
         run: npm run test
 
-      push:
+      
 
-  backend:
-    steps:
-      lint:
+  # backend:
+  #   steps:
+  #     lint:
 
-      build:
+  #     build:
 
-      test:
+  #     test:
 
-      push:
+  #     push:
 
 
