@@ -65,14 +65,50 @@ jobs:
 
       
 
-  # backend:
-  #   steps:
-  #     lint:
+  backend:
+    runs-on: ubuntu-latest
 
-  #     build:
+    steps:
 
-  #     test:
+      # 1. Checkout Code
+      - name: Checkout Code
+        uses: actions/checkout@v7
 
-  #     push:
+      # 2. Setup Go
+      - name: Set up GO
+        uses: actions/setup-go@v4
+        with:
+          go-version: '1.23'
+          go-version-file: 'go.mod'
+          check-latest: false
+          cache-dependency-path: go.sum
+
+      - name: go Formatter
+        run: go fmt
+        working directory: ./backend
+
+      - name: go vet
+        run: go vet
+        working directory: ./backend
+
+
+      - name: run tests
+        run: go test
+        working-directory: ./backend
+
+        # Docker build and push
+
+      - name: Docker Setup [login]
+        uses: docker/login-action@v3
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Docker Build and Push
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          push: true
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-backend-master:latest
 
 
