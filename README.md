@@ -256,7 +256,7 @@ docker compose up --build
 ```
 
 The first build can take a few minutes. When it's done, open
-**http://localhost:8080** in your browser.
+**http://localhost:8080** in your browser..
 
 Stop it:
 
