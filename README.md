@@ -169,7 +169,7 @@ few minutes. Later builds are much faster.
 ### Step 3: Run the database
 
 We name it `postgres`. The backend will look for it by that exact name. The
-`-v ./init/postgres:...` line loads the example data the first time it starts.
+`-v ./init/postgres:...` line loads the example data the first time it starts..
 
 ```bash
 docker run -d --name postgres --network devboard-net \
